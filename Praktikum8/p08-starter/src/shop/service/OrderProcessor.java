@@ -20,28 +20,35 @@ public class OrderProcessor {
         this.goldPercent = goldPercent;
     }
 
-    // TODO L1  : tandai setiap kelompok baris di method ini dengan // [R1] ..., // [R2] ..., dst.
-    // TODO L2  : pecah menjadi Bill, OrderCalculator, InvoicePrinter, Notifier; ganti nama menjadi CheckoutService
-    // TODO L3  : hapus switch dan new; terima DiscountStrategy dan PaymentMethod dari luar
+    // L1  : tandai setiap kelompok baris di method ini dengan // [R1] ..., // [R2] ..., dst.
+    // L2  : pecah menjadi Bill, OrderCalculator, InvoicePrinter, Notifier; ganti nama menjadi CheckoutService
+    // L3  : hapus switch dan new; terima DiscountStrategy dan PaymentMethod dari luar
     public long process(Order order, String memberLevel, String payCode, long funds)
             throws PaymentFailedException {
+
+        // [R1] Antrian Pesanan
         long subtotal = 0;
         for (Order.Line line : order.lines()) {
             subtotal += line.total();
         }
-
+        
+        // [R2] Validasi Pelanggan dengan Level Gold
         long discount = 0;
-        if (memberLevel.equals("GOLD")) {
+        if (memberLevel.equals("GOLD")) { // mengubah segmen ini menjadi nested if dengan hierarki member "PLATINUM" dengan kode logika yang sama dengan member Gold, hanya saja gold percent diganti dengan nilai 20
             discount = subtotal * goldPercent / 100;
         }
 
+        // [R3] Berat Pesanan
         int grams = 0;
         for (Order.Line line : order.lines()) {
             grams += line.product().getWeightGram() * line.qty();
         }
+
+        // [R4] Total Pembayaran
         long shipping = grams == 0 ? 0 : ((grams + 999) / 1000) * ratePerKg;
         long total = subtotal - discount + shipping;
 
+        // [R5] Pemilihan Pembayaran
         PaymentMethod payment = switch (payCode) {
             case "EWALLET" -> new EWalletPayment(funds);
             case "CARD" -> new CreditCardPayment(funds);
@@ -49,6 +56,7 @@ public class OrderProcessor {
         };
         payment.pay(total);
 
+        // [R6] Ouput Invoice
         System.out.println("--- INVOICE " + order.getOrderId() + " ---");
         System.out.println("Kirim ke : " + order.getAddress().getRecipient()
                 + ", " + order.getAddress().getCity());
