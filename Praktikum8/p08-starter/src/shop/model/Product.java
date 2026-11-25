@@ -1,7 +1,7 @@
 package shop.model;
 
 /** Produk dasar toko (immutable). */
-public abstract class Product implements CatalogItem {
+public abstract class Product {
     private final String sku;
     private final String name;
     private final long price;
@@ -18,17 +18,14 @@ public abstract class Product implements CatalogItem {
         this.price = price;
     }
 
-    @Override
     public String getSku() {
         return sku;
     }
 
-    @Override
     public String getName() {
         return name;
     }
 
-    @Override
     public long getPrice() {
         return price;
     }

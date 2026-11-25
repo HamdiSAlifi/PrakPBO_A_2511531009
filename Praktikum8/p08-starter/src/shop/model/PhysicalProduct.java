@@ -1,7 +1,7 @@
 package shop.model;
 
 /** Produk fisik yang dikirim kurir. */
-public class PhysicalProduct extends Product {
+public class PhysicalProduct extends Product implements Shippable {
     private final int weightGram;
 
     public PhysicalProduct(String sku, String name, long price, int weightGram) {
@@ -17,8 +17,4 @@ public class PhysicalProduct extends Product {
         return weightGram;
     }
 
-    @Override
-    public String getDownloadLink() {
-        return null; // produk fisik tidak punya tautan unduh
-    }
 }

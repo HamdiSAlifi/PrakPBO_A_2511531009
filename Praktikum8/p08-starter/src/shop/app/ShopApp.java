@@ -1,5 +1,11 @@
 package shop.app;
 
+import shop.discount.GoldMemberDiscount;
+import shop.discount.NoDiscount;
+import shop.discount.PlatinumMemberDiscount;
+import shop.payment.CreditCardPayment;
+import shop.payment.EWalletPayment;
+import shop.payment.QrisPayment;
 import shop.exception.InsufficientBalanceException;
 import shop.exception.PaymentFailedException;
 import shop.exception.ShopException;
@@ -7,8 +13,16 @@ import shop.model.Address;
 import shop.model.DigitalProduct;
 import shop.model.Order;
 import shop.model.PhysicalProduct;
-import shop.service.OrderProcessor;
+import shop.service.CheckoutService;
+import shop.service.OrderCalculator;
+import shop.service.InvoicePrinter;
+import shop.service.Notifier;
+import shop.shipping.SameDayRate;
+import shop.notify.NotificationChannel;
+import shop.notify.SmsChannel;
 import tools.NimParams;
+
+import java.util.List;
 
 /** Menjalankan 6 skenario belanja. Output program ini = "golden output". */
 public class ShopApp {
@@ -21,22 +35,27 @@ public class ShopApp {
     static final long CARD_LIMIT = 5_000_000;
 
     public static void main(String[] args) {
-        // TODO L2.6 dan L3.4: di sinilah objek dipilih dan dirakit (composition root)
-        long balance = NimParams.ewalletBalance();
-        OrderProcessor processor = new OrderProcessor(NimParams.ratePerKg(), NimParams.goldPercent());
+        // Composition root: memilih dan merakit objek yang dipakai saat checkout.
+                long balance = NimParams.ewalletBalance();
+                List<NotificationChannel> channels = List.of(new SmsChannel());
+                CheckoutService checkout = new CheckoutService(
+                                new OrderCalculator(new SameDayRate(NimParams.ratePerKg())),
+                                new InvoicePrinter(),
+                                new Notifier(channels));
+        GoldMemberDiscount gold = new GoldMemberDiscount(NimParams.goldPercent());
 
         run("S1", order("ORD-01", "Sari", "Medan").add(KOPI, 1),
-                o -> processor.process(o, "REGULAR", "EWALLET", balance));
+                o -> checkout.checkout(o, new NoDiscount(), new EWalletPayment(balance)));
         run("S2", order("ORD-02", "Budi", "Padang").add(KOPI, 1).add(RENDANG, 1),
-                o -> processor.process(o, "REGULAR", "EWALLET", balance));
+                o -> checkout.checkout(o, new NoDiscount(), new EWalletPayment(balance)));
         run("S3", order("ORD-03", "Wati", "Bandung").add(TAS, 1).add(KOPI, 2),
-                o -> processor.process(o, "GOLD", "CARD", CARD_LIMIT));
+                o -> checkout.checkout(o, gold, new CreditCardPayment(CARD_LIMIT)));
         run("S4", order("ORD-04", "Andi", "Makassar").add(RENDANG, 2),
-                o -> processor.process(o, "GOLD", "EWALLET", balance));
+                o -> checkout.checkout(o, gold, new EWalletPayment(balance)));
         run("S5", order("ORD-05", "Rina", "Surabaya").add(TAS, 1),
-                o -> processor.process(o, "PLATINUM", "QRIS", 0));
+                o -> checkout.checkout(o, new PlatinumMemberDiscount(), new QrisPayment()));
         run("S6", order("ORD-06", "Dodi", "Jakarta").add(EBOOK, 1).add(KOPI, 1),
-                o -> processor.process(o, "REGULAR", "CARD", CARD_LIMIT));
+                o -> checkout.checkout(o, new NoDiscount(), new CreditCardPayment(CARD_LIMIT)));
     }
 
     // ---- bagian di bawah ini tidak perlu diubah ----
