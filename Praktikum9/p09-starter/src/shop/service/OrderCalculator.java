@@ -5,7 +5,7 @@ import shop.model.Order;
 
 /** Menghitung ongkir dan total pesanan. */
 public class OrderCalculator {
-    private final StoreConfig config = new StoreConfig();
+    private final StoreConfig config = StoreConfig.getInstance();
 
     public long subtotal(Order order) {
         long sum = 0;

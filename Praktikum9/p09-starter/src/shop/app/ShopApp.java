@@ -17,7 +17,7 @@ public class ShopApp {
 
     public static void main(String[] args) {
         // Admin menaikkan ongkir per kg (nilainya dari NIM Anda)
-        StoreConfig adminConfig = new StoreConfig();
+        StoreConfig adminConfig = StoreConfig.getInstance();
         adminConfig.setShippingPerKg(NimParams.newShippingPerKg());
         System.out.println("Admin: ongkir diubah menjadi "
                 + Rupiah.format(adminConfig.getShippingPerKg()) + "/kg");

@@ -6,7 +6,7 @@ import shop.model.Order;
 
 /** Mencetak invoice ke layar. */
 public class InvoicePrinter {
-    private final StoreConfig config = new StoreConfig();
+    private final StoreConfig config = StoreConfig.getInstance();
     private final OrderCalculator calculator;
 
     public InvoicePrinter(OrderCalculator calculator) {
