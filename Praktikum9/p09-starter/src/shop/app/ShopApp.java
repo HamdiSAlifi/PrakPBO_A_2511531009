@@ -37,18 +37,23 @@ public class ShopApp {
         Customer andi = new Customer("Andi", "081399998888", null, null, null);
 
         // Pesanan A1: kopi 1, kirim ekspres
-        Order a1 = new Order("A1", new Address("Budi", "Padang"), null, false, true);
-        a1.addLine(kopi, 1);
+        Order a1 = new Order.Builder("A1", new Address("Budi", "Padang"))
+                .express(true)
+                .addLine(kopi, 1)
+                .build();
 
         // Pesanan A2: kopi 2 + teh 1, ada catatan, dibungkus kado
-        Order a2 = new Order("A2", new Address("Sari", "Bukittinggi"),
-                "Tolong jangan dibanting", true, false);
-        a2.addLine(kopi, 2);
-        a2.addLine(teh, 1);
+        Order a2 = new Order.Builder("A2", new Address("Sari", "Bukittinggi"))
+                .note("Tolong jangan dibanting")
+                .giftWrap(true)
+                .addLine(kopi, 2)
+                .addLine(teh, 1)
+                .build();
 
         // Pesanan A3: teh 8
-        Order a3 = new Order("A3", new Address("Andi", "Solok"), null, false, false);
-        a3.addLine(teh, 8);
+        Order a3 = new Order.Builder("A3", new Address("Andi", "Solok"))
+                .addLine(teh, 8)
+                .build();
 
         printer.print(numbers.next(), budi, a1);
         printer.print(numbers.next(), sari, a2);
@@ -56,5 +61,10 @@ public class ShopApp {
 
         // Budi memesan ulang pesanan A1
         reorderService.reorder(budi, a1);
+
+        // Kotak C.3 TEST: Pesanan TANPA addLine() -> harus error
+        
+        // Order emptyOrder = new Order.Builder("X1", new Address("Test", "Kota"))
+        //         .build();  // IllegalStateException: Pesanan harus berisi minimal satu item
     }
 }
