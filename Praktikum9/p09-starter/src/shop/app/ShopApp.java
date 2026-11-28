@@ -31,10 +31,17 @@ public class ShopApp {
         Product kopi = new Product("Kopi Arabika 250g", 85_000, 300);
         Product teh = new Product("Teh Melati 100g", 25_000, 150);
 
-        // Pelanggan
-        Customer budi = new Customer("Budi", "081234567890", null, null, "GOLD");
-        Customer sari = new Customer("Sari", "085711112222", "sari@mail.com", "Bukittinggi", "SILVER");
-        Customer andi = new Customer("Andi", "081399998888", null, null, null);
+        // Pelanggan - menggunakan Builder
+        Customer budi = new Customer.Builder("Budi", "081234567890")
+                .memberLevel("GOLD")
+                .build();
+        Customer sari = new Customer.Builder("Sari", "085711112222")
+                .email("sari@mail.com")
+                .address("Bukittinggi")
+                .memberLevel("SILVER")
+                .build();
+        Customer andi = new Customer.Builder("Andi", "081399998888")
+                .build();
 
         // Pesanan A1: kopi 1, kirim ekspres
         Order a1 = new Order.Builder("A1", new Address("Budi", "Padang"))

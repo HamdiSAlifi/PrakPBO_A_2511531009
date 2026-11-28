@@ -1,20 +1,19 @@
 package shop.model;
 
-/** Pelanggan. Versi awal: dibuat dengan constructor lima parameter. */
-public class Customer {
-    private String name;
-    private String phone;
-    private String email;
-    private String address;
-    private String memberLevel;
+/** Pelanggan. Dibangun via Builder. */
+public final class Customer {
+    private final String name;
+    private final String phone;
+    private final String email;
+    private final String address;
+    private final String memberLevel;
 
-    public Customer(String name, String phone, String email,
-                    String address, String memberLevel) {
-        this.name = name;
-        this.phone = phone;
-        this.email = email;
-        this.address = address;
-        this.memberLevel = memberLevel;
+    private Customer(Builder builder) {
+        this.name = builder.name;
+        this.phone = builder.phone;
+        this.email = builder.email;
+        this.address = builder.address;
+        this.memberLevel = builder.memberLevel;
     }
 
     public String getName() { return name; }
@@ -22,4 +21,43 @@ public class Customer {
     public String getEmail() { return email; }
     public String getAddress() { return address; }
     public String getMemberLevel() { return memberLevel; }
+
+    /** Builder untuk Customer. */
+    public static class Builder {
+        private final String name;
+        private final String phone;
+        private String email = "";
+        private String address = "";
+        private String memberLevel = "REGULAR";
+
+        public Builder(String name, String phone) {
+            this.name = name;
+            this.phone = phone;
+        }
+
+        public Builder email(String email) {
+            this.email = email;
+            return this;
+        }
+
+        public Builder address(String address) {
+            this.address = address;
+            return this;
+        }
+
+        public Builder memberLevel(String memberLevel) {
+            this.memberLevel = memberLevel;
+            return this;
+        }
+
+        public Customer build() {
+            if (name == null || name.isBlank()) {
+                throw new IllegalStateException("Nama pelanggan wajib diisi");
+            }
+            if (phone == null || !phone.startsWith("08")) {
+                throw new IllegalStateException("Nomor HP harus diawali 08");
+            }
+            return new Customer(this);
+        }
+    }
 }
