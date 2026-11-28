@@ -13,6 +13,14 @@ public class CustomerCheckDemo {
                 .build();
         System.out.println("Berhasil: " + rina.getName() + " (" + rina.getMemberLevel() + "), "
                 + rina.getEmail());
+
+        Customer budi = new Customer.Builder("Budi", "081234567890")
+                // .address(null)
+                .memberLevel("GOLD")
+                // .email()
+                .build();
+        System.out.println("Berhasil: " + budi.getName() + " (" + budi.getMemberLevel() + "), "
+                + budi.getEmail());
     }
 
     private static void tryBuild(String label, Runnable action) {
