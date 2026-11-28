@@ -1,6 +1,6 @@
 package shop.config;
 
-/** Pengaturan toko. Versi awal: siapa pun bisa membuat objeknya dengan new. */
+/** Pengaturan toko. Versi Singleton: constructor private, akses via getInstance(). */
 public class StoreConfig {
     private static StoreConfig instance;
 
@@ -8,7 +8,7 @@ public class StoreConfig {
     private long shippingPerKg = 8_000;
     private long giftWrapFee = 5_000;
 
-    public StoreConfig() {
+    private StoreConfig() {
     }
 
     public static StoreConfig getInstance() {
