@@ -2,7 +2,6 @@ package shop.demo;
 
 import shop.model.Customer;
 
-/** Bahan Bagian E. Salin ke src/shop/demo/ SETELAH Customer.Builder selesai dibuat. */
 public class CustomerCheckDemo {
 
     public static void main(String[] args) {
