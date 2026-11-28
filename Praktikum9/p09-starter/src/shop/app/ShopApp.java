@@ -25,7 +25,7 @@ public class ShopApp {
 
         OrderCalculator calculator = new OrderCalculator();
         InvoicePrinter printer = new InvoicePrinter(calculator);
-        OrderNumberGenerator numbers = new OrderNumberGenerator();
+        OrderNumberGenerator numbers = OrderNumberGenerator.getInstance();
         ReorderService reorderService = new ReorderService(printer);
 
         Product kopi = new Product("Kopi Arabika 250g", 85_000, 300);
@@ -63,7 +63,6 @@ public class ShopApp {
         reorderService.reorder(budi, a1);
 
         // Kotak C.3 TEST: Pesanan TANPA addLine() -> harus error
-        
         // Order emptyOrder = new Order.Builder("X1", new Address("Test", "Kota"))
         //         .build();  // IllegalStateException: Pesanan harus berisi minimal satu item
     }

@@ -5,7 +5,7 @@ import shop.model.Order;
 
 /** Memproses pesan ulang (reorder) dari pesanan lama. */
 public class ReorderService {
-    private final OrderNumberGenerator numbers = new OrderNumberGenerator();
+    private final OrderNumberGenerator numbers = OrderNumberGenerator.getInstance();
     private final InvoicePrinter printer;
 
     public ReorderService(InvoicePrinter printer) {
